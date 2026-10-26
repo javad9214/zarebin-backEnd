@@ -31,7 +31,12 @@ public class CarInspectionController {
     @PostMapping
     public ResponseEntity<CarInspectionDto> create(@Valid @RequestBody CarInspectionDto dto) {
         log.info("POST /api/inspections - Creating new inspection");
+        long start = System.currentTimeMillis();
         CarInspectionDto created = service.create(dto);
+        // Duration log: a mobile client that times out while this line shows a
+        // large value proves the submit was saved despite the client's error.
+        log.info("POST /api/inspections - Created inspection id={} in {}ms",
+                created.getId(), System.currentTimeMillis() - start);
         return new ResponseEntity<>(created, HttpStatus.CREATED);
     }
 
@@ -63,7 +68,9 @@ public class CarInspectionController {
     @PutMapping("/{id}")
     public ResponseEntity<CarInspectionDto> update(@PathVariable Long id, @Valid @RequestBody CarInspectionDto dto) {
         log.info("PUT /api/inspections/{} - Updating inspection", id);
+        long start = System.currentTimeMillis();
         CarInspectionDto updated = service.update(id, dto);
+        log.info("PUT /api/inspections/{} - Updated inspection in {}ms", id, System.currentTimeMillis() - start);
         return ResponseEntity.ok(updated);
     }
 

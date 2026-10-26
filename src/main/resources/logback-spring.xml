@@ -51,12 +51,13 @@
     </logger>
 
     <!-- Hibernate Logger -->
+    <!-- SQL + bound-parameter logging removed: it slowed every insert and
+         filled production logs. Re-enable temporarily (org.hibernate.SQL=DEBUG,
+         BasicBinder=TRACE) when debugging queries. -->
     <logger name="org.hibernate" level="INFO" />
-    <logger name="org.hibernate.SQL" level="DEBUG" />
-    <logger name="org.hibernate.type.descriptor.sql.BasicBinder" level="TRACE" />
 
     <!-- Spring Logger -->
     <logger name="org.springframework" level="INFO" />
-    <logger name="org.springframework.web" level="DEBUG" />
+    <logger name="org.springframework.web" level="INFO" />
 
 </configuration>
